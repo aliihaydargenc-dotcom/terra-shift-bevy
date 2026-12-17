@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#070b18" />
+  <title>Terra Shift v22.0 — Rust + Bevy PBR + WASM</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #070b18;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      overscroll-behavior: none;
+    }
+    canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      touch-action: none;
+    }
+    #loading {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #e2e8f0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 35%, #16223d 0%, #070b18 75%);
+      z-index: 10;
+      transition: opacity 0.4s ease;
+    }
+    #loading.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .badge {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fb923c;
+      font-weight: 700;
+    }
+    .title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .sub {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <div class="badge">Rust + Bevy 0.15 PBR • HDR Bloom</div>
+    <div class="title">TERRA SHIFT v22.0</div>
+    <div class="sub" id="status">WebAssembly + WebGL2 motoru yükleniyor…</div>
+  </div>
+
+  <script type="module">
+    import init from "./terra_shift_bevy.js";
+
+    const loadingEl = document.getElementById("loading");
+    const statusEl = document.getElementById("status");
+
+    window.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
+
+    init()
+      .then(() => {
+        if (loadingEl) loadingEl.classList.add("hidden");
+      })
+      .catch((err) => {
+        // Bevy uses an intentional control-flow exception on winit startup in wasm
+        if (String(err).includes("Using exceptions for control flow")) {
+          if (loadingEl) loadingEl.classList.add("hidden");
+          return;
+        }
+        console.error(err);
+        if (statusEl) statusEl.textContent = "Yükleme hatası: " + err;
+      });
+  </script>
+</body>
+</html>

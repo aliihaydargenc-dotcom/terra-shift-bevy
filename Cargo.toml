@@ -1,0 +1,21 @@
+[package]
+name = "terra-shift-bevy"
+version = "22.0.0"
+edition = "2021"
+description = "Terra Shift v22.0 — Bevy 0.15 PBR + HDR Bloom + WebGL2/WASM 3D Endless Runner"
+
+[dependencies]
+bevy = { version = "=0.15.3", features = ["wav", "webgl2"] }
+
+[profile.dev]
+opt-level = 1
+debug = 0
+
+[profile.dev.package."*"]
+opt-level = 1
+
+[profile.release]
+opt-level = "z"
+lto = "thin"
+codegen-units = 1
+strip = true
