@@ -17,7 +17,8 @@ pub const DOUBLE_SCORE_DURATION: f32 = 10.0;
 
 #[inline]
 pub fn lane_to_x(lane: i8) -> f32 {
-    lane as f32 * LANE_WIDTH
+    // Camera looks along +Z: screen-right is world -X.
+    -(lane as f32) * LANE_WIDTH
 }
 
 #[derive(States, Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]

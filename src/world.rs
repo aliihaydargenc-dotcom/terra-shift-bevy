@@ -166,7 +166,7 @@ fn setup_world(
             far: 240.0,
             ..default()
         }),
-        Tonemapping::AcesFilmic,
+        Tonemapping::AcesFitted,
         Bloom::NATURAL,
         Msaa::Off,
         DistanceFog {

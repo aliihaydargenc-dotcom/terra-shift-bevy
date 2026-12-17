@@ -50,6 +50,15 @@ mod tests {
     };
 
     #[test]
+    fn right_lane_projects_to_the_right_of_center() {
+        use bevy::math::{Mat4, Vec3};
+        use crate::state::lane_to_x;
+        let view = Mat4::look_at_rh(Vec3::new(0.0, 4.4, -7.8), Vec3::new(0.0, 1.4, 20.0), Vec3::Y);
+        let screen_x = |lane| view.transform_point3(Vec3::new(lane_to_x(lane), 0.0, 0.0)).x;
+        assert!(screen_x(-1) < screen_x(0) && screen_x(0) < screen_x(1));
+    }
+
+    #[test]
     fn fixed_step_determinism_identical_seeds() {
         let mut a = RunData::new_seeded(20261217);
         let mut b = RunData::new_seeded(20261217);
